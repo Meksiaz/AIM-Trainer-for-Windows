@@ -1,0 +1,15 @@
+{
+  "id": "aim-trainer-web",
+  "name": "AIM Trainer — trening offline",
+  "short_name": "AIM Trainer",
+  "description": "Edukacyjny trening refleksu i celności.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

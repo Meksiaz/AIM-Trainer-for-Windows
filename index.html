@@ -2,27 +2,51 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#090b10" />
-  <meta name="description" content="Darmowy, offline'owy Aim Trainer na Windows. Ćwicz celność w krótkich rundach treningowych." />
-  <title>AIM Trainer for Windows — trening offline</title>
+  <meta name="description" content="Darmowy, offline'owy Aim Trainer na Windows i telefon. Ćwicz celność w krótkich rundach treningowych." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aim Trainer" />
+  <title>AIM Trainer — trening offline</title>
   <style>
     :root{color-scheme:dark;--bg:#090b10;--card:#11151d;--accent:#65d89d;--text:#f4f7fb;--muted:#b6becc}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#21334d 0,var(--bg) 58%);color:var(--text)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#21334d 0,var(--bg) 58%);color:var(--text);padding-bottom:env(safe-area-inset-bottom)}
     main{min-height:100vh;display:grid;place-items:center;padding:24px}.card{width:min(760px,100%);background:rgba(17,21,29,.94);border:1px solid #2a3240;border-radius:24px;padding:clamp(26px,6vw,52px);text-align:center;box-shadow:0 24px 70px #0008}
     .badge{display:inline-block;color:var(--accent);border:1px solid #315943;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:700;letter-spacing:.08em}h1{font-size:clamp(42px,8vw,72px);line-height:1;margin:18px 0 12px;letter-spacing:-.05em}p{color:var(--muted);font-size:18px;line-height:1.6;margin:0 auto;max-width:570px}
-    .download{display:inline-block;margin-top:27px;padding:16px 27px;border-radius:12px;background:var(--accent);color:#07110c;text-decoration:none;font-weight:800;font-size:18px;transition:transform .15s,filter .15s}.download:hover{filter:brightness(1.08);transform:translateY(-2px)}.download:focus-visible{outline:3px solid white;outline-offset:4px}
-    .note{font-size:13px;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:35px}.feature{background:#171d27;border:1px solid #222b38;border-radius:14px;padding:18px 10px;color:var(--muted);font-size:14px}.feature strong{display:block;font-size:21px;color:var(--accent);margin-bottom:5px}.description{margin-top:30px;font-size:15px}footer{margin-top:28px;font-size:13px;color:#7d8796}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:27px}.button{display:inline-block;padding:15px 22px;border-radius:12px;background:var(--accent);color:#07110c;text-decoration:none;border:0;font:800 17px Segoe UI,Arial,sans-serif;cursor:pointer}.button.secondary{background:#202a38;color:var(--text);border:1px solid #344256}.button:hover{filter:brightness(1.08)}.button:focus-visible{outline:3px solid white;outline-offset:4px}.note{font-size:13px;margin-top:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:35px}.feature{background:#171d27;border:1px solid #222b38;border-radius:14px;padding:18px 10px;color:var(--muted);font-size:14px}.feature strong{display:block;font-size:21px;color:var(--accent);margin-bottom:5px}.description{margin-top:30px;font-size:15px}.mobile-help{margin:22px auto 0;max-width:570px;text-align:left;background:#171d27;border:1px solid #222b38;border-radius:14px;padding:18px;color:var(--muted);font-size:14px;line-height:1.55}.mobile-help summary{color:var(--text);font-weight:700;cursor:pointer}.mobile-help p{font-size:14px;margin:12px 0 0}.mobile-help ol{padding-left:22px}footer{margin-top:26px;font-size:13px;color:#7d8796}@media(max-width:600px){main{padding:14px}.card{padding:26px 18px}.grid{grid-template-columns:1fr}.actions{flex-direction:column}.button{width:100%}}
   </style>
 </head>
 <body><main><section class="card">
-  <span class="badge">DARMOWY • OFFLINE • WINDOWS</span>
+  <span class="badge">DARMOWY • OFFLINE • WINDOWS + TELEFON</span>
   <h1>AIM TRAINER</h1>
-  <p>Trenuj refleks i celność w krótkich, 30-sekundowych rundach. Prosta aplikacja, która działa lokalnie na Twoim komputerze.</p>
-  <a class="download" href="https://github.com/Meksiaz/AIM-Trainer-for-Windows/releases/latest/download/AIM-Trainer.exe">Pobierz dla Windows (.exe)</a>
-  <p class="note">Plik do pobrania jest udostępniany w najnowszym wydaniu GitHub Releases.</p>
-  <div class="grid"><div class="feature"><strong>30 sekund</strong>krótka runda treningowa</div><div class="feature"><strong>Statystyki</strong>wynik i celność</div><div class="feature"><strong>Offline</strong>bez konta i połączenia</div></div>
+  <p>Trenuj refleks i celność w krótkich rundach. Strona działa jako instalowana aplikacja webowa na telefonie; wersja EXE jest przeznaczona wyłącznie dla Windows.</p>
+  <div class="actions">
+    <a class="button" href="https://github.com/Meksiaz/AIM-Trainer-for-Windows/releases/latest/download/AIM-Trainer.exe">Pobierz EXE dla Windows</a>
+    <button class="button secondary" id="install-button" type="button" hidden>Zainstaluj na telefonie</button>
+  </div>
+  <p class="note" id="install-note">Na telefonie możesz dodać tę stronę do ekranu głównego z menu przeglądarki.</p>
+  <div class="grid"><div class="feature"><strong>30 sekund</strong>krótka runda treningowa</div><div class="feature"><strong>Statystyki</strong>wynik i celność</div><div class="feature"><strong>Offline</strong>strona zapisuje się po pierwszym otwarciu</div></div>
+  <details class="mobile-help"><summary>Jak dodać do ekranu głównego?</summary><p><b>Android (Chrome):</b> otwórz menu ⋮ i wybierz „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.</p><p><b>iPhone (Safari):</b> naciśnij Udostępnij, przewiń menu i wybierz „Dodaj do ekranu początkowego”.</p><p>Instalacja zapisuje stronę jako aplikację webową. Nie instaluje pliku Windows EXE i nie oznacza jeszcze, że sam trening działa natywnie na telefonie.</p></details>
   <p class="description">Klikaj cele pojawiające się w różnych miejscach. Z każdym trafieniem stają się mniejsze. Gra nie ingeruje w inne tytuły i nie zawiera cheatów.</p>
-  <footer>Projekt edukacyjny • Kod źródłowy dostępny na <a href="https://github.com/Meksiaz/AIM-Trainer-for-Windows" style="color:#9eacc0">GitHubie</a></footer>
-</section></main></body>
+  <footer>Projekt edukacyjny • <a href="https://github.com/Meksiaz/AIM-Trainer-for-Windows" style="color:#9eacc0">Kod źródłowy na GitHubie</a></footer>
+</section></main>
+<script>
+  let installPrompt;
+  const installButton = document.getElementById('install-button');
+  const installNote = document.getElementById('install-note');
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault(); installPrompt = event; installButton.hidden = false;
+    installNote.textContent = 'Zainstaluj tę aplikację webową na swoim urządzeniu.';
+  });
+  installButton.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; installButton.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { installButton.hidden = true; installNote.textContent = 'Aplikacja webowa została dodana do urządzenia.'; });
+  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+</script>
+</body>
 </html>
