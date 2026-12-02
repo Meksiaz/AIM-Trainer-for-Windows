@@ -1,0 +1,37 @@
+name: Build Windows app and publish release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Build standalone executable
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name AIM-Trainer app.py
+      - name: Upload executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AIM-Trainer-Windows
+          path: dist/AIM-Trainer.exe
+          if-no-files-found: error
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$env:GITHUB_REF_NAME" dist/AIM-Trainer.exe --title "AIM Trainer $env:GITHUB_REF_NAME" --generate-notes
